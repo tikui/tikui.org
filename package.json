@@ -36,7 +36,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@tikui/core": "6.2.2",
+    "@tikui/core": "6.2.3",
     "tikuidoc-tikui": "8.0.1",
     "husky": "9.1.7",
     "pug-lint": "2.7.0"
