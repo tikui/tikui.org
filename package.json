@@ -31,18 +31,19 @@
   "repository": "gitlab:tikui/tikui.org",
   "scripts": {
     "serve": "tikui-core serve",
+    "preview": "tikui-core preview",
     "build": "tikui-core build",
     "lint": "pug-lint src",
     "prepare": "husky"
   },
   "devDependencies": {
-    "@tikui/core": "6.3.0",
-    "tikuidoc-tikui": "8.0.1",
+    "@tikui/core": "7.0.0",
+    "tikuidoc-tikui": "9.0.0",
     "husky": "9.1.7",
     "pug-lint": "2.7.0"
   },
   "engines": {
-    "node": ">=18.12.0",
-    "npm": ">=8.19.2"
+    "node": ">=20.0.0",
+    "npm": ">=9.6.4"
   }
 }
