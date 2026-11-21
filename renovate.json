@@ -10,5 +10,14 @@
     ":automergeRequireAllStatusChecks"
   ],
   "prHourlyLimit": 20,
-  "timezone": "Europe/Paris"
+  "timezone": "Europe/Paris",
+  "packageRules": [
+    {
+      "groupName": "tikui",
+      "matchPackageNames": [
+        "@tikui/**",
+        "tikuidoc-*"
+      ]
+    }
+  ]
 }
