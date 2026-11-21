@@ -1,4 +1,4 @@
-image: node:lts-slim
+image: node:26.13.1-slim
 
 stages:
   - build
