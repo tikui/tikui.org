@@ -9,17 +9,17 @@ include /atom/title/title-section/title-section.mixin.pug
 include /organism/spacing/vertical-spacing/vertical-spacing.mixin.pug
 
 mixin tikui-cli(name, options)
-  -const {args, description} = options || {};
-  -const command = ['tikui', name, args].filter(String).join(' ');
+  - const { args, description } = options || {};
+  - const command = ['tikui', name, args].filter(String).join(' ');
   +tikui-vertical-spacing--line
-    +tikui-title-section({selector: 'h2', id: name})=name
+    +tikui-title-section({ selector: 'h2', id: name })= name
   +tikui-vertical-spacing--line
-    +tikui-paragraph=description
+    +tikui-paragraph= description
   +tikui-vertical-spacing--line
     +tikui-paragraph
       strong Example:
   +tikui-vertical-spacing--line
-    +prism('bash')=command
+    +prism('bash')= command
   block
 
 block content
@@ -27,13 +27,13 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(24)
         +tikui-vertical-spacing--line
-          +tikui-title-main({selector: 'h1'}) Command Line Interface (CLI)
+          +tikui-title-main({ selector: 'h1' }) Command Line Interface (CLI)
         +tikui-vertical-spacing--line
           +tikui-paragraph The #[code tikui] command line helps you to generate component documentation. It's also useful to generate an entire #[strong Tikui Pattern Library].
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({selector: 'h2', id: 'installation'}) Installation
+          +tikui-title-section({ selector: 'h2', id: 'installation' }) Installation
         +tikui-vertical-spacing--line
           +tikui-paragraph First of all, you need to install #[code @tikui/cli]
         +tikui-vertical-spacing--line
@@ -42,7 +42,7 @@ block content
           +tikui-paragraph Now you'll be able to use #[code tikui] command.
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
-        +tikui-cli('help', {description: 'Show you a help message with all the available commands.'})
+        +tikui-cli('help', { description: 'Show you a help message with all the available commands.' })
           +tikui-vertical-spacing--line
             +tikui-paragraph You can also use #[code help] on a #[strong command], for example:
           +tikui-vertical-spacing--line
@@ -51,7 +51,7 @@ block content
             +tikui-paragraph Because #[code @tikui/cli] can change independently of the documentation, we encourage you to use the #[code help] command to have the most up-to-date information.
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
-        +tikui-cli('generate', {description: 'Generate an entire Tikui Pattern Library.', args: 'pl'})
+        +tikui-cli('generate', { description: 'Generate an entire Tikui Pattern Library.', args: 'pl' })
           +tikui-vertical-spacing--line
             +tikui-paragraph Here directory #[code pl] will be generated as a Tikui Pattern Library.
           +tikui-vertical-spacing--line
@@ -64,7 +64,7 @@ block content
             +tikui-paragraph To install your Pattern Library.
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
-        +tikui-cli('create', {description: 'Create a new documented component.', args: 'button src/atom'})
+        +tikui-cli('create', { description: 'Create a new documented component.', args: 'button src/atom' })
           +tikui-vertical-spacing--line
             +tikui-paragraph Here component and documentation files for #[code button] will be created under #[code src/atom].
           +tikui-vertical-spacing--line

@@ -24,7 +24,7 @@ mixin tikui-template-page--container
       block
 
 mixin tikui-template-page(options)
-  -const {atomized} = options || {};
-  -const atomizedClass = atomized ? `-atomized` : null;
+  - const { atomized } = options || {};
+  - const atomizedClass = atomized ? `-atomized` : null;
   .tikui-template-page(class=atomizedClass)
     block

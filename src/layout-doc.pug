@@ -8,7 +8,7 @@ include /template/template-page/template-page.mixin.pug
 
 mixin tikui-nav-doc-item(name)
   +tikui-nav-vertical--item(2)
-    +tikui-nav-item({href: `[[TIKUI_BASEPATH]]doc/${name}.html`})
+    +tikui-nav-item({ href: `[[TIKUI_BASEPATH]]doc/${name}.html` })
       block
 
 block body
@@ -16,7 +16,7 @@ block body
     +tikui-template-page--nav
       +tikui-nav-vertical
         +tikui-nav-vertical--item(1)
-          +tikui-nav-item({main: true, href: '[[TIKUI_BASEPATH]]doc.html#installingtikui'}) Documentation
+          +tikui-nav-item({ main: true, href: '[[TIKUI_BASEPATH]]doc.html#installingtikui' }) Documentation
         +tikui-nav-doc-item('configuration') Configuration
         +tikui-nav-doc-item('cli') Command Line Interface (CLI)
         +tikui-nav-doc-item('component-doc') Component documentation

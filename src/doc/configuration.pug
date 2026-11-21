@@ -9,19 +9,19 @@ include /atom/title/title-section/title-section.mixin.pug
 include /organism/spacing/vertical-spacing/vertical-spacing.mixin.pug
 
 mixin tikui-config(options)
-  -const {field, def} = options;
-  -const escapeDefault = JSON.stringify(def);
+  - const { field, def } = options;
+  - const escapeDefault = JSON.stringify(def);
   +tikui-vertical-spacing(16)
     +tikui-vertical-spacing--line
-      +tikui-title-section({selector: 'h2'})=field
+      +tikui-title-section({ selector: 'h2' })= field
     +tikui-vertical-spacing--line
       block
     +tikui-vertical-spacing--line
-      +tikui-paragraph #[strong Default:] #[code=escapeDefault]
+      +tikui-paragraph #[strong Default:] #[code= escapeDefault]
     +tikui-vertical-spacing--line
       +prism('json').
         {
-          "#{field}": #{escapeDefault}
+          "#{ field }": #{ escapeDefault }
         }
 
 block content
@@ -29,7 +29,7 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(24)
         +tikui-vertical-spacing--line
-          +tikui-title-main({selector: 'h1'}) Configuration
+          +tikui-title-main({ selector: 'h1' }) Configuration
         +tikui-vertical-spacing--line
           +tikui-vertical-spacing(16)
             +tikui-vertical-spacing--line
@@ -44,7 +44,7 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({selector: 'h2'}) documentation
+          +tikui-title-section({ selector: 'h2' }) documentation
         +tikui-vertical-spacing--line
           +tikui-paragraph The #[code documentation] field is mandatory and load the #[strong documentation theme] of your #[strong Pattern Library].
         +tikui-vertical-spacing--line
@@ -56,13 +56,13 @@ block content
         +tikui-vertical-spacing--line
           +tikui-paragraph Then publish it, add to your dependencies and put the #[strong {name}] as a value in the #[strong documentation] field.
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'cache', def: '.tikui-cache'})
+      +tikui-config({ field: 'cache', def: '.tikui-cache' })
         +tikui-paragraph The cache directory used for Tikui when you launch it with #[code npm run serve].
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'dist', def: 'dist'})
+      +tikui-config({ field: 'dist', def: 'dist' })
         +tikui-paragraph The generated (dist) folder location.
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'expose', def: {}})
+      +tikui-config({ field: 'expose', def: {} })
         +tikui-vertical-spacing(16)
           +tikui-vertical-spacing--line
             +tikui-paragraph This #[em field] let you expose something from a directory or a file to a specific route.
@@ -82,14 +82,14 @@ block content
             +tikui-paragraph
               em #[strong node_modules/some-module/dist] content will be exposed under #[strong some-module] path (copied in build mode).
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'port', def: 3000})
+      +tikui-config({ field: 'port', def: 3000 })
         +tikui-paragraph This is the port used for Tikui when you launch it with #[code npm run serve].
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'reloadPort', def: 3030})
+      +tikui-config({ field: 'reloadPort', def: 3030 })
         +tikui-paragraph This is the port used for Tikui to reload your page when you launch it with #[code npm run serve].
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'src', def: 'src'})
+      +tikui-config({ field: 'src', def: 'src' })
         +tikui-paragraph The source folder location.
     +tikui-vertical-spacing--line
-      +tikui-config({field: 'verbose', def: false})
+      +tikui-config({ field: 'verbose', def: false })
         +tikui-paragraph Enable verbosity to show more messages in the console.

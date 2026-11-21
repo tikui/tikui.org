@@ -6,8 +6,8 @@ Tikui is a MIT-licensed free software project allowing you to create a web patte
 
 ## Prerequisites
 
-* [mise](https://mise.jdx.dev): run `mise install` at the root of the repository to install the Node.js version pinned in `mise.toml`
-* or, if you install Node.js by other means, [Node.js](https://nodejs.org) `22.12.0` minimum
+- [mise](https://mise.jdx.dev): run `mise install` at the root of the repository to install the Node.js version pinned in `mise.toml`
+- or, if you install Node.js by other means, [Node.js](https://nodejs.org) `22.12.0` minimum
 
 ## Development
 
@@ -52,8 +52,8 @@ tikui create -p tikui button src/atom
 
 > You can read the help from `tikui` and each commands using:
 >
-> * `tikui help` to see the global help
-> * `tikui help create` to see a command help, here `create`
+> - `tikui help` to see the global help
+> - `tikui help create` to see a command help, here `create`
 
 #### Create a component
 

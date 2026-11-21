@@ -14,7 +14,7 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(24)
         +tikui-vertical-spacing--line
-          +tikui-title-main({selector: 'h1'}) Component documentation
+          +tikui-title-main({ selector: 'h1' }) Component documentation
         +tikui-vertical-spacing--line
           +tikui-paragraph The component should respect the #[+tikui-link('#structure') structure] of a component.
         +tikui-vertical-spacing--line
@@ -26,7 +26,7 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({selector: 'h2', id: 'structure'}) Structure
+          +tikui-title-section({ selector: 'h2', id: 'structure' }) Structure
         +tikui-vertical-spacing--line
           +tikui-paragraph The structure of a component (#[strong {NAME}] is the component name) looks like this:
         +tikui-vertical-spacing--line
@@ -52,7 +52,7 @@ block content
         +tikui-vertical-spacing--line
           +tikui-vertical-spacing(16)
             +tikui-vertical-spacing--line
-              +tikui-title-part({selector: 'h3'}) Common practices
+              +tikui-title-part({ selector: 'h3' }) Common practices
             +tikui-vertical-spacing--line
               +tikui-paragraph In addition of the standard structure, it's relevant to add the #[strong style] file near to the #[strong component] files. It's also a good idea to make a #[strong mixin] file to use the component in multiple parts of the documentation:
             +tikui-vertical-spacing--line
@@ -75,7 +75,7 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({selector: 'h2', id: 'componentDoc'}) componentDoc
+          +tikui-title-section({ selector: 'h2', id: 'componentDoc' }) componentDoc
         +tikui-vertical-spacing--line
           +prism('pug').
             include:componentDoc(height={HEIGHT}) {PATH}.md
@@ -91,7 +91,7 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({selector: 'h2', id: 'templateDoc'}) templateDoc
+          +tikui-title-section({ selector: 'h2', id: 'templateDoc' }) templateDoc
         +tikui-vertical-spacing--line
           +prism('pug').
             include:templateDoc {PATH}.md

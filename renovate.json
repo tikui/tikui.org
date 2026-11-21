@@ -14,10 +14,7 @@
   "packageRules": [
     {
       "groupName": "tikui",
-      "matchPackageNames": [
-        "@tikui/**",
-        "tikuidoc-*"
-      ]
+      "matchPackageNames": ["@tikui/**", "tikuidoc-*"]
     }
   ]
 }

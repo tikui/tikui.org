@@ -1,5 +1,5 @@
 mixin tikui-title-part(options)
-  -const {selector, id} = options || {};
-  -const selectorResolved = selector ? selector : 'div';
+  - const { selector, id } = options || {};
+  - const selectorResolved = selector ? selector : 'div';
   #{selectorResolved}.tikui-title-part(id=id || null)
     block

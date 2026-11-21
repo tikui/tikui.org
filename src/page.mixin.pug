@@ -3,11 +3,11 @@ include /organism/header/header.mixin.pug
 include /template/template-page/template-page.mixin.pug
 
 mixin tikui-page-navigation-slot(page, current)
-  +tikui-header-navigation--slot({selected: current === page, href: `[[TIKUI_BASEPATH]]${page}`})
+  +tikui-header-navigation--slot({ selected: current === page, href: `[[TIKUI_BASEPATH]]${page}` })
     block
 
 mixin tikui-page(current, options)
-  -const GITLAB = 'https://gitlab.com/tikui/tikui.org';
+  - const GITLAB = 'https://gitlab.com/tikui/tikui.org';
   +tikui-template-page(options)
     +tikui-template-page--header
       +tikui-template-page--header-container
@@ -15,7 +15,7 @@ mixin tikui-page(current, options)
           +tikui-header--slot
             a(href='[[TIKUI_BASEPATH]]index.html')
               +tikui-logo
-          +tikui-header--slot({expand: true})
+          +tikui-header--slot({ expand: true })
             +tikui-header-navigation
               +tikui-page-navigation-slot('index.html', current) Home
               +tikui-page-navigation-slot('doc.html', current) Documentation
