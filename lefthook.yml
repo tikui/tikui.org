@@ -1,0 +1,5 @@
+pre-commit:
+  commands:
+    format:
+      glob: "*.{pug,md,json,yml}"
+      run: npx prettier --check {staged_files}

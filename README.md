@@ -6,7 +6,8 @@ Tikui is a MIT-licensed free software project allowing you to create a web patte
 
 ## Prerequisites
 
-* [Node.js](https://nodejs.org) LTS version
+* [mise](https://mise.jdx.dev): run `mise install` at the root of the repository to install the Node.js version pinned in `mise.toml`
+* or, if you install Node.js by other means, [Node.js](https://nodejs.org) `22.12.0` minimum
 
 ## Development
 
@@ -16,6 +17,21 @@ After cloning the repository, please go to the root Tikui directory and run this
 
 ```bash
 npm install
+```
+
+This also installs the Git hooks with [lefthook](https://lefthook.dev) (format check on commit).
+
+> If your clone was made when the project used husky, `lefthook install` may complain about `core.hooksPath`. Remove it once with:
+>
+> ```bash
+> git config --unset core.hooksPath
+> ```
+
+### Format
+
+```bash
+npm run format:check
+npm run format
 ```
 
 ### Serve

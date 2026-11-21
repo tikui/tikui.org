@@ -1,0 +1,15 @@
+{
+  "plugins": ["@prettier/plugin-pug"],
+  "singleQuote": true,
+  "pugAttributeSeparator": "as-needed",
+  "pugClassNotation": "literal",
+  "pugIdNotation": "literal",
+  "overrides": [
+    {
+      "files": "*.pug",
+      "options": {
+        "pugPrintWidth": 1000
+      }
+    }
+  ]
+}

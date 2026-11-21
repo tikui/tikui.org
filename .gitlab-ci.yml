@@ -7,8 +7,8 @@ stages:
 build:
   stage: build
   script:
-    - npm ci
-    - npm run lint
+    - npm ci --ignore-scripts
+    - npm run format:check
     - npm run build
   artifacts:
     paths:
