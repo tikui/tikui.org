@@ -1,4 +1,4 @@
-image: node:26.13.1-slim
+image: node:26.14.0-slim
 
 stages:
   - build
