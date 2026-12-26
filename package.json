@@ -42,7 +42,7 @@
     "@tikui/core": "9.1.0",
     "lefthook": "2.3.3",
     "prettier": "3.10.3",
-    "tikuidoc-tikui": "10.1.0"
+    "tikuidoc-tikui": "10.3.0"
   },
   "engines": {
     "node": ">=22.12.0",
