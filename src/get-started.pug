@@ -19,7 +19,7 @@ block body
     +tikui-template-page--nav
       +tikui-nav-vertical
         +tikui-nav-vertical--item(1)
-          +tikui-nav-item({ main: true, href: '#installingtikui' }) Intalling Tikui
+          +tikui-nav-item({ main: true, href: '#installingtikui' }) Installing Tikui
         +tikui-nav-vertical--item(2)
           +tikui-nav-item({ href: '#installrequirements' }) Install requirements
         +tikui-nav-vertical--item(2)
@@ -41,7 +41,7 @@ block body
         +tikui-vertical-spacing--line
           +tikui-vertical-spacing(16)
             +tikui-vertical-spacing--line
-              +tikui-title-section({ selector: 'h2', id: 'installingtikui' }) Intalling Tikui
+              +tikui-title-section({ selector: 'h2', id: 'installingtikui' }) Installing Tikui
             +tikui-vertical-spacing--line
               +tikui-paragraph Take a few minutes to install Tikui. We will guide you step by step. You'll see, it's very easy to do.
         +tikui-vertical-spacing--line
@@ -59,9 +59,13 @@ block body
             +tikui-vertical-spacing--line
               +tikui-title-part({ selector: 'h3', id: 'generateyourpatternlibrary' }) Step 2: Generate your pattern library
             +tikui-vertical-spacing--line
-              +tikui-paragraph The next command will generate #[strong my-pattern-library] folder with a Tikui installation:
+              +tikui-paragraph The next command will generate #[strong my-pattern-library] folder with a Tikui installation, written in #[strong Pug] by default:
             +tikui-vertical-spacing--line
               +prism('bash') tikui generate my-pattern-library
+            +tikui-vertical-spacing--line
+              +tikui-paragraph To write the project in #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html') TSX] instead, use the #[code --tsx] option:
+            +tikui-vertical-spacing--line
+              +prism('bash') tikui generate my-pattern-library --tsx
         +tikui-vertical-spacing--line
           +tikui-vertical-spacing(16)
             +tikui-vertical-spacing--line
@@ -81,7 +85,7 @@ block body
             +tikui-vertical-spacing--line
               +prism('bash') npm run serve
             +tikui-vertical-spacing--line
-              +tikui-paragraph You're now ready to code, please follow the instructions from the #[+tikui-link('https://github.com/tikui/tikui-cli/tree/main/src/cli/generate-project/common#tutorial') generated README.md] to create your first component.
+              +tikui-paragraph You're now ready to code: follow the #[strong README.md] of your #[strong my-pattern-library] folder to create your first component.
         +tikui-vertical-spacing--line
           +tikui-vertical-spacing(16)
             +tikui-vertical-spacing--line

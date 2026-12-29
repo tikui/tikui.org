@@ -53,7 +53,7 @@ block content
       +tikui-vertical-spacing(16)
         +tikui-cli('generate', { description: 'Generate an entire Tikui Pattern Library.', args: 'pl' })
           +tikui-vertical-spacing--line
-            +tikui-paragraph Here directory #[code pl] will be generated as a Tikui Pattern Library.
+            +tikui-paragraph Here directory #[code pl] will be generated as a Tikui Pattern Library, written in #[strong Pug] by default.
           +tikui-vertical-spacing--line
             +tikui-paragraph You may need to launch:
           +tikui-vertical-spacing--line
@@ -62,14 +62,30 @@ block content
               npm i
           +tikui-vertical-spacing--line
             +tikui-paragraph To install your Pattern Library.
+          +tikui-vertical-spacing--line
+            +tikui-paragraph To write the project in #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html') TSX] instead, use the #[code --tsx] option:
+          +tikui-vertical-spacing--line
+            +prism('bash') tikui generate pl --tsx
+          +tikui-vertical-spacing--line
+            +tikui-paragraph #[strong Requires:] #[code @tikui/cli] 4.3.0 or later
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-cli('create', { description: 'Create a new documented component.', args: 'button src/atom' })
           +tikui-vertical-spacing--line
-            +tikui-paragraph Here component and documentation files for #[code button] will be created under #[code src/atom].
+            +tikui-paragraph Here component and documentation files for #[code button] will be created under #[code src/atom], written in #[strong Pug] by default.
           +tikui-vertical-spacing--line
             +tikui-paragraph You're now able to link style using #[code @use 'button/button'] from a parent #[code SCSS] file.
           +tikui-vertical-spacing--line
             +tikui-paragraph You're also able to link documentation using #[code include:componentDoc button/button.md] from a parent #[code pug] file.
           +tikui-vertical-spacing--line
-            +tikui-paragraph You can learn more about the component structure in the #[+tikui-link('[[TIKUI_BASEPATH]]doc/component-doc.html#componentDoc') component documentation].
+            +tikui-paragraph To write the component in #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html') TSX] instead, use the #[code --tsx] option:
+          +tikui-vertical-spacing--line
+            +prism('bash') tikui create button src/atom --tsx
+          +tikui-vertical-spacing--line
+            +tikui-paragraph The engine of the project is not detected: the option is needed each time.
+          +tikui-vertical-spacing--line
+            +tikui-paragraph From a TSX page, link the documentation using #[code &lt;ComponentDoc src="button/button.md" />].
+          +tikui-vertical-spacing--line
+            +tikui-paragraph #[strong Requires:] #[code @tikui/cli] 4.3.0 or later
+          +tikui-vertical-spacing--line
+            +tikui-paragraph You can learn more about the component structure in the #[+tikui-link('[[TIKUI_BASEPATH]]doc/component-doc.html') component documentation].

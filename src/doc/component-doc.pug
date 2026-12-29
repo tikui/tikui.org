@@ -16,17 +16,25 @@ block content
         +tikui-vertical-spacing--line
           +tikui-title-main({ selector: 'h1' }) Component documentation
         +tikui-vertical-spacing--line
-          +tikui-paragraph The component should respect the #[+tikui-link('#structure') structure] of a component.
+          +tikui-paragraph The component should respect the #[strong structure] of a component.
         +tikui-vertical-spacing--line
           +tikui-paragraph A documentation area contains a description, the render and a code area.
         +tikui-vertical-spacing--line
-          +tikui-paragraph There are two kinds of documentation area: #[+tikui-link('#componentDoc') componentDoc] and #[+tikui-link('#templateDoc') templateDoc].
+          +tikui-paragraph There are two kinds of documentation area: #[strong componentDoc] and #[strong templateDoc].
         +tikui-vertical-spacing--line
-          +tikui-paragraph It's possible to generates a component using #[+tikui-link('https://github.com/tikui/tikui-cli') @tikui/cli] with #[code tikui create …].
+          +tikui-paragraph Components are written in #[+tikui-link('#pug') Pug] by default, or in #[+tikui-link('#tsx') TSX].
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({ selector: 'h2', id: 'structure' }) Structure
+          +tikui-title-section({ selector: 'h2', id: 'pug' }) Pug
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Generate a Pug component using #[+tikui-link('https://github.com/tikui/tikui-cli') @tikui/cli]:
+        +tikui-vertical-spacing--line
+          +prism('bash') tikui create button src/atom
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-part({ selector: 'h3', id: 'structure' }) Structure
         +tikui-vertical-spacing--line
           +tikui-paragraph The structure of a component (#[strong {NAME}] is the component name) looks like this:
         +tikui-vertical-spacing--line
@@ -49,43 +57,140 @@ block content
           +tikui-paragraph The #[strong button.code.pug] file contains the code used to show the #[strong button].
         +tikui-vertical-spacing--line
           +tikui-paragraph The #[strong button.render.pug] file is used to render the #[strong button].
-        +tikui-vertical-spacing--line
-          +tikui-vertical-spacing(16)
-            +tikui-vertical-spacing--line
-              +tikui-title-part({ selector: 'h3' }) Common practices
-            +tikui-vertical-spacing--line
-              +tikui-paragraph In addition of the standard structure, it's relevant to add the #[strong style] file near to the #[strong component] files. It's also a good idea to make a #[strong mixin] file to use the component in multiple parts of the documentation:
-            +tikui-vertical-spacing--line
-              +prism.
-                {NAME}/
-                  _{NAME}.scss
-                  …
-                  {NAME}.mixin.pug
-                  …
-            +tikui-vertical-spacing--line
-              +tikui-paragraph At the end, a #[strong button] component will looks like:
-            +tikui-vertical-spacing--line
-              +prism.
-                button/
-                  _button.scss
-                  button.md
-                  button.code.pug
-                  button.mixin.pug
-                  button.render.pug
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({ selector: 'h2', id: 'tsx' }) TSX structure
+          +tikui-title-part({ selector: 'h3' }) Common practices
         +tikui-vertical-spacing--line
-          +tikui-paragraph The code and the render can also be written in #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html') TSX]. The component itself is in #[strong button.tsx], no mixin is needed:
+          +tikui-paragraph In addition to the standard structure, it's relevant to add the #[strong style] file near to the #[strong component] files. It's also a good idea to make a #[strong mixin] file to use the component in multiple parts of the documentation:
+        +tikui-vertical-spacing--line
+          +prism.
+            {NAME}/
+              _{NAME}.scss
+              …
+              {NAME}.mixin.pug
+              …
+        +tikui-vertical-spacing--line
+          +tikui-paragraph At the end, a #[strong button] component will look like:
         +tikui-vertical-spacing--line
           +prism.
             button/
               _button.scss
               button.md
-              button.tsx
+              button.code.pug
+              button.mixin.pug
+              button.render.pug
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong button.mixin.pug]:
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            mixin button(variant)
+              button.button(class=`-${variant}`)
+                block
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong button.code.pug]:
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            include button.mixin.pug
+
+            +button('primary') Button
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong button.render.pug], where #[strong /layout] is a layout of your project:
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            extends /layout
+
+            block body
+              include button.code.pug
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-part({ selector: 'h3', id: 'componentDoc' }) componentDoc
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            include:componentDoc(height={HEIGHT}) {PATH}.md
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[strong {PATH}] is the link of the component, it's important to reference the markdown file to import the other part of the component.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[strong {HEIGHT}] is optional and it's the pixel size of the render height.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Example with a #[strong button] atom and #[strong 42px] of render #[strong height]:
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            include:componentDoc(height=42) button/button.md
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-part({ selector: 'h3', id: 'templateDoc' }) templateDoc
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            include:templateDoc {PATH}.md
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[strong {PATH}] is the link of the component, it's important to reference the markdown file to import the other part of the component.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Example with a #[strong template-page] template:
+        +tikui-vertical-spacing--line
+          +prism('pug').
+            include:templateDoc template-page/template-page.md
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'tsx' }) TSX
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Generate a #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html') TSX] component using #[+tikui-link('https://github.com/tikui/tikui-cli') @tikui/cli]:
+        +tikui-vertical-spacing--line
+          +prism('bash') tikui create button src/atom --tsx
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-part({ selector: 'h3', id: 'tsxStructure' }) Structure
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The structure of a component (#[strong {NAME}] is the component name) looks like this:
+        +tikui-vertical-spacing--line
+          +prism.
+            {NAME}/
+              {NAME}.md
+              {NAME}.code.tsx
+              {NAME}.render.tsx
+        +tikui-vertical-spacing--line
+          +tikui-paragraph For a #[strong button] it looks like:
+        +tikui-vertical-spacing--line
+          +prism.
+            button/
+              button.md
               button.code.tsx
               button.render.tsx
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[strong button.md] file contains a markdown to propose a textual documentation of the #[strong button].
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[strong button.code.tsx] file contains the code used to show the #[strong button].
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[strong button.render.tsx] file is used to render the #[strong button].
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The build fails when a component has both a Pug and a TSX example.
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-part({ selector: 'h3' }) Common practices
+        +tikui-vertical-spacing--line
+          +tikui-paragraph As in Pug, add the #[strong style] file near to the #[strong component] files. The component itself is in #[strong {NAME}.tsx], which replaces the #[strong mixin] file:
+        +tikui-vertical-spacing--line
+          +prism.
+            {NAME}/
+              _{NAME}.scss
+              …
+              {NAME}.tsx
+              …
+        +tikui-vertical-spacing--line
+          +tikui-paragraph At the end, a #[strong button] component will look like:
+        +tikui-vertical-spacing--line
+          +prism.
+            button/
+              _button.scss
+              button.md
+              button.code.tsx
+              button.render.tsx
+              button.tsx
         +tikui-vertical-spacing--line
           +tikui-paragraph #[strong button.tsx]:
         +tikui-vertical-spacing--line
@@ -111,45 +216,51 @@ block content
           +tikui-paragraph #[strong button.render.tsx], where #[strong Layout] is a #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html#pages') layout of your project]:
         +tikui-vertical-spacing--line
           +prism('tsx').
-            import Layout from '../layout';
-            import Example from './button.code';
+            import Layout from '../../layout';
+            import ButtonCode from './button.code';
 
             export default () => (
               &lt;Layout>
-                &lt;Example />
+                &lt;ButtonCode />
               &lt;/Layout>
             );
-        +tikui-vertical-spacing--line
-          +tikui-paragraph A Pug page can document a TSX component with #[+tikui-link('#componentDoc') componentDoc], as for a Pug one.
-        +tikui-vertical-spacing--line
-          +tikui-paragraph The build fails when a component has both a Pug and a TSX example.
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({ selector: 'h2', id: 'componentDoc' }) componentDoc
+          +tikui-title-part({ selector: 'h3', id: 'tsxComponentDoc' }) ComponentDoc
         +tikui-vertical-spacing--line
-          +prism('pug').
-            include:componentDoc(height={HEIGHT}) {PATH}.md
+          +prism('tsx').
+            import { ComponentDoc } from '@tikui/core/tsx';
+
+            &lt;ComponentDoc src="{PATH}.md" height={HEIGHT} />
         +tikui-vertical-spacing--line
           +tikui-paragraph The #[strong {PATH}] is the link of the component, it's important to reference the markdown file to import the other part of the component.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph As in Pug, the path is relative to the file where it is written, or to the source directory when it starts with #[strong /]. Relative paths require #[code @tikui/core] 9.2.1 or later.
         +tikui-vertical-spacing--line
           +tikui-paragraph The #[strong {HEIGHT}] is optional and it's the pixel size of the render height.
         +tikui-vertical-spacing--line
           +tikui-paragraph Example with a #[strong button] atom and #[strong 42px] of render #[strong height]:
         +tikui-vertical-spacing--line
-          +prism('pug').
-            include:componentDoc(height=42) button/button.md
+          +prism('tsx').
+            &lt;ComponentDoc src="button/button.md" height={42} />
+        +tikui-vertical-spacing--line
+          +tikui-paragraph A Pug page can also document a TSX component, with #[+tikui-link('#componentDoc') componentDoc].
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
-          +tikui-title-section({ selector: 'h2', id: 'templateDoc' }) templateDoc
+          +tikui-title-part({ selector: 'h3', id: 'tsxTemplateDoc' }) TemplateDoc
         +tikui-vertical-spacing--line
-          +prism('pug').
-            include:templateDoc {PATH}.md
+          +prism('tsx').
+            import { TemplateDoc } from '@tikui/core/tsx';
+
+            &lt;TemplateDoc src="{PATH}.md" />
         +tikui-vertical-spacing--line
           +tikui-paragraph The #[strong {PATH}] is the link of the component, it's important to reference the markdown file to import the other part of the component.
         +tikui-vertical-spacing--line
+          +tikui-paragraph As in Pug, the path is relative to the file where it is written, or to the source directory when it starts with #[strong /]. Relative paths require #[code @tikui/core] 9.2.1 or later.
+        +tikui-vertical-spacing--line
           +tikui-paragraph Example with a #[strong template-page] template:
         +tikui-vertical-spacing--line
-          +prism('pug').
-            include:templateDoc template-page/template-page.md
+          +prism('tsx').
+            &lt;TemplateDoc src="template-page/template-page.md" />
