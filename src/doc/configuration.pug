@@ -9,19 +9,26 @@ include /atom/title/title-section/title-section.mixin.pug
 include /organism/spacing/vertical-spacing/vertical-spacing.mixin.pug
 
 mixin tikui-config(options)
-  - const { field, def } = options;
+  - const { field, def, defaultDescription } = options;
   - const escapeDefault = JSON.stringify(def);
+  - const { example = escapeDefault } = options;
   +tikui-vertical-spacing(16)
     +tikui-vertical-spacing--line
       +tikui-title-section({ selector: 'h2' })= field
     +tikui-vertical-spacing--line
       block
     +tikui-vertical-spacing--line
-      +tikui-paragraph #[strong Default:] #[code= escapeDefault]
+      if defaultDescription
+        +tikui-paragraph #[strong Default:] #{ defaultDescription }
+      else
+        +tikui-paragraph #[strong Default:] #[code= escapeDefault]
+    if options.example
+      +tikui-vertical-spacing--line
+        +tikui-paragraph #[strong Example:]
     +tikui-vertical-spacing--line
       +prism('json').
         {
-          "#{ field }": #{ escapeDefault }
+          "#{ field }": #{ example }
         }
 
 block content
@@ -59,6 +66,25 @@ block content
       +tikui-config({ field: 'cache', def: '.tikui-cache' })
         +tikui-paragraph The cache directory used for Tikui when you launch it with #[code npm run serve].
     +tikui-vertical-spacing--line
+      +tikui-config({ field: 'codeLanguages', defaultDescription: 'every available language.', example: '["html"]' })
+        +tikui-vertical-spacing(16)
+          +tikui-vertical-spacing--line
+            +tikui-paragraph The languages shown in the code block of a component, in the order you define. Available languages:
+          +tikui-vertical-spacing--line
+            ul.tikui-list
+              li #[code html]
+              li #[code pug]
+          +tikui-vertical-spacing--line
+            +tikui-paragraph They do not depend on the template engine of the project. An unknown language fails.
+          +tikui-vertical-spacing--line
+            +tikui-paragraph Define this field to keep the same blocks when upgrading: later versions may add languages.
+          +tikui-vertical-spacing--line
+            +tikui-paragraph #[strong Requires:]
+          +tikui-vertical-spacing--line
+            ul.tikui-list
+              li #[code @tikui/core] 9.2.0 or later
+              li #[code tikuidoc-tikui] 10.2.0 or later, older versions always show HTML and Pug
+    +tikui-vertical-spacing--line
       +tikui-config({ field: 'dist', def: 'dist' })
         +tikui-paragraph The generated (dist) folder location.
     +tikui-vertical-spacing--line
@@ -81,6 +107,27 @@ block content
           +tikui-vertical-spacing--line
             +tikui-paragraph
               em #[strong node_modules/some-module/dist] content will be exposed under #[strong some-module] path (copied in build mode).
+    +tikui-vertical-spacing--line
+      +tikui-config({ field: 'ignore', def: [], example: '["**/tsconfig.json", "shared/**"]' })
+        +tikui-vertical-spacing(16)
+          +tikui-vertical-spacing--line
+            +tikui-paragraph Source files which are neither built, copied to #[code dist] nor served. These are globs relative to the source directory, for example:
+          +tikui-vertical-spacing--line
+            ul.tikui-list
+              li #[code draft.pug]: a single page
+              li #[code shared/**]: a whole directory (#[code shared] is not enough)
+              li #[code **/tsconfig.json]: a file name, in any directory
+          +tikui-vertical-spacing--line
+            +tikui-paragraph Ignored files can still be included or imported by other sources.
+          +tikui-vertical-spacing--line
+            +tikui-paragraph #[strong Not concerned:]
+          +tikui-vertical-spacing--line
+            ul.tikui-list
+              li SCSS files: prefix them with an underscore (#[code _file.scss]) to not compile them
+              li files from #[code expose]
+              li resources of the documentation theme
+          +tikui-vertical-spacing--line
+            +tikui-paragraph #[strong Requires:] #[code @tikui/core] 9.2.0 or later
     +tikui-vertical-spacing--line
       +tikui-config({ field: 'port', def: 3000 })
         +tikui-paragraph This is the port used for Tikui when you launch it with #[code npm run serve].
