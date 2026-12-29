@@ -1,0 +1,181 @@
+extends /layout-doc
+
+include /prism.mixin.pug
+
+include /atom/link/link.mixin.pug
+include /atom/paragraph/paragraph.mixin.pug
+include /atom/title/title-main/title-main.mixin.pug
+include /atom/title/title-section/title-section.mixin.pug
+include /organism/spacing/vertical-spacing/vertical-spacing.mixin.pug
+
+block content
+  +tikui-vertical-spacing(32)
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(24)
+        +tikui-vertical-spacing--line
+          +tikui-title-main({ selector: 'h1' }) TSX
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Pages and components can be written in TSX, next to #[strong Pug] or instead of it.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph TSX is only a template language here: it is rendered at build time to plain HTML, without client-side JavaScript.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Projects which only use Pug have nothing to change.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong Requires:] #[code @tikui/core] 9.2.0 or later
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'installation' }) Installation
+        +tikui-vertical-spacing--line
+          +prism('bash') npm i -D esbuild preact preact-render-to-string typescript
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Then add a #[strong tsconfig.json] in the root of your project:
+        +tikui-vertical-spacing--line
+          +prism('json').
+            {
+              "compilerOptions": {
+                "jsx": "react-jsx",
+                "jsxImportSource": "preact",
+                "module": "preserve",
+                "moduleResolution": "bundler",
+                "strict": true,
+                "skipLibCheck": true,
+                "noEmit": true
+              },
+              "include": ["src"]
+            }
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Tikui does not check types. Run this command in your continuous integration:
+        +tikui-vertical-spacing--line
+          +prism('bash') npx tsc
+        +tikui-vertical-spacing--line
+          +tikui-paragraph If you put a #[strong tsconfig.json] in the source directory, keep it out of #[code dist] with the #[code ignore] field of the #[+tikui-link('[[TIKUI_BASEPATH]]doc/configuration.html') configuration].
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'files' }) Files
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The file name defines what is built:
+        +tikui-vertical-spacing--line
+          ul.tikui-list
+            li #[code index.page.tsx] gives #[code index.html]
+            li #[code about.page.tsx] gives #[code about.html]
+            li #[code button/button.render.tsx] gives #[code button/button.render.html]
+            li any other #[code .tsx] file gives nothing: it is a module to import
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The build fails when a Pug and a TSX file give the same page.
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'pages' }) Pages
+        +tikui-vertical-spacing--line
+          +tikui-paragraph A page default-exports a component, for example #[strong index.page.tsx]:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import Layout from './layout';
+
+            export default () => (
+              &lt;Layout>
+                &lt;h1>My pattern library&lt;/h1>
+              &lt;/Layout>
+            );
+        +tikui-vertical-spacing--line
+          +tikui-paragraph A layout is a component receiving the content as #[code children], here #[strong layout.tsx]:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import type { ComponentChildren } from 'preact';
+
+            interface LayoutProps {
+              children: ComponentChildren;
+            }
+
+            export default ({ children }: LayoutProps) => (
+              &lt;html lang="en">
+                &lt;head>
+                  &lt;meta charset="utf-8" />
+                  &lt;title>My pattern library&lt;/title>
+                  &lt;link rel="stylesheet" href="&#91;[TIKUI_BASEPATH]]tikui.css" />
+                &lt;/head>
+                &lt;body>{children}&lt;/body>
+              &lt;/html>
+            );
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Tikui adds the doctype and replaces #[code &#91;&#91;TIKUI_BASEPATH&#93;&#93;] by the relative path to the root, as in Pug.
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'documentation' }) Component documentation
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[code @tikui/core/tsx] gives the documentation areas of the #[+tikui-link('[[TIKUI_BASEPATH]]doc/component-doc.html') component documentation]:
+        +tikui-vertical-spacing--line
+          ul.tikui-list
+            li #[code ComponentDoc]: the documentation of a component, #[code height] is optional
+            li #[code TemplateDoc]: the documentation of a template
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import { ComponentDoc, TemplateDoc } from '@tikui/core/tsx';
+            import Layout from './layout';
+
+            export default () => (
+              &lt;Layout>
+                &lt;ComponentDoc src="button/button.md" height={42} />
+                &lt;TemplateDoc src="template-page/template-page.md" />
+              &lt;/Layout>
+            );
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[code src] is relative to the source directory, not to the page.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph There is nothing to add for the live reload: #[code npm run serve] adds its script to every page.
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'layouts' }) Layouts of tikuidoc-tikui
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The #[+tikui-link('https://github.com/tikui/tikuidoc-tikui') tikuidoc-tikui] theme provides its layouts in TSX:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import { ComponentDoc } from '@tikui/core/tsx';
+            import { AtomQuote, LayoutAtomic, Navbar, NavbarItem } from 'tikuidoc-tikui/tsx';
+
+            const Header = () => (
+              &lt;Navbar url="&#91;[TIKUI_BASEPATH]]index.html" title="My pattern library">
+                &lt;NavbarItem url="&#91;[TIKUI_BASEPATH]]atom.html" name="Atoms" selected />
+              &lt;/Navbar>
+            );
+
+            export default () => (
+              &lt;LayoutAtomic title="Atoms" header={&lt;Header />}>
+                &lt;AtomQuote />
+                &lt;ComponentDoc src="button/button.md" />
+              &lt;/LayoutAtomic>
+            );
+        +tikui-vertical-spacing--line
+          ul.tikui-list
+            li #[code Layout]: the page without header, with the #[code title] and #[code children] props
+            li #[code LayoutAtomic]: the page with a header, with the #[code title], #[code header] and #[code children] props
+            li #[code Navbar] and #[code NavbarItem]: the navigation bar of the header
+            li #[code AtomQuote], #[code MoleculeQuote], #[code OrganismQuote] and #[code TemplateQuote]: the Atomic Design quotes
+        +tikui-vertical-spacing--line
+          +tikui-paragraph These props replace the blocks of the Pug layouts.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong Requires:]
+        +tikui-vertical-spacing--line
+          ul.tikui-list
+            li #[code tikuidoc-tikui] 10.4.0 or later
+            li #[code "documentation": "tikui"] in the #[+tikui-link('[[TIKUI_BASEPATH]]doc/configuration.html') configuration]
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'limits' }) Limits
+        +tikui-vertical-spacing--line
+          +tikui-paragraph Pages are static:
+        +tikui-vertical-spacing--line
+          ul.tikui-list
+            li event handlers (#[code onClick], #[code onclick]…) make the rendering fail
+            li state and effects never run again after the first rendering
+            li #[code import.meta.url] and top-level #[code await] are not available
+        +tikui-vertical-spacing--line
+          +tikui-paragraph To add a behaviour, use a script:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            &lt;script src="&#91;[TIKUI_BASEPATH]]menu.js">&lt;/script>

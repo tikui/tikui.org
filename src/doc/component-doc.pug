@@ -75,6 +75,57 @@ block content
     +tikui-vertical-spacing--line
       +tikui-vertical-spacing(16)
         +tikui-vertical-spacing--line
+          +tikui-title-section({ selector: 'h2', id: 'tsx' }) TSX structure
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The code and the render can also be written in #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html') TSX]. The component itself is in #[strong button.tsx], no mixin is needed:
+        +tikui-vertical-spacing--line
+          +prism.
+            button/
+              _button.scss
+              button.md
+              button.tsx
+              button.code.tsx
+              button.render.tsx
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong button.tsx]:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import type { ComponentChildren } from 'preact';
+
+            interface ButtonProps {
+              variant: 'primary' | 'secondary';
+              children: ComponentChildren;
+            }
+
+            export const Button = ({ variant, children }: ButtonProps) => (
+              &lt;button class={`button -${variant}`}>{children}&lt;/button>
+            );
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong button.code.tsx]:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import { Button } from './button';
+
+            export default () => &lt;Button variant="primary">Button&lt;/Button>;
+        +tikui-vertical-spacing--line
+          +tikui-paragraph #[strong button.render.tsx], where #[strong Layout] is a #[+tikui-link('[[TIKUI_BASEPATH]]doc/tsx.html#pages') layout of your project]:
+        +tikui-vertical-spacing--line
+          +prism('tsx').
+            import Layout from '../layout';
+            import Example from './button.code';
+
+            export default () => (
+              &lt;Layout>
+                &lt;Example />
+              &lt;/Layout>
+            );
+        +tikui-vertical-spacing--line
+          +tikui-paragraph A Pug page can document a TSX component with #[+tikui-link('#componentDoc') componentDoc], as for a Pug one.
+        +tikui-vertical-spacing--line
+          +tikui-paragraph The build fails when a component has both a Pug and a TSX example.
+    +tikui-vertical-spacing--line
+      +tikui-vertical-spacing(16)
+        +tikui-vertical-spacing--line
           +tikui-title-section({ selector: 'h2', id: 'componentDoc' }) componentDoc
         +tikui-vertical-spacing--line
           +prism('pug').
