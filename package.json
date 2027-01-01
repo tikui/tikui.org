@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@prettier/plugin-pug": "3.6.0",
-    "@tikui/core": "9.2.0",
+    "@tikui/core": "9.2.1",
     "lefthook": "2.3.3",
     "prettier": "3.10.3",
     "tikuidoc-tikui": "10.4.0"
